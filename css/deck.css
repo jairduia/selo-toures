@@ -1,0 +1,158 @@
+/* TourES · Selo — componentes do palco de 1920 × 1080 */
+*{box-sizing:border-box}
+.palco{width:1920px;font-family:var(--fonte);color:var(--tinta);font-feature-settings:"kern","calt";-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.palco :is(h1,h2,h3,p,ul,ol){margin:0;padding:0}
+.palco ul,.palco ol{list-style:none}
+
+/* Apresentação */
+body.apresentacao{position:fixed;inset:0;margin:0;background:#000;overflow:hidden;cursor:none;touch-action:none;user-select:none;-webkit-user-select:none}
+.deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--branco)}
+.slide{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.slide.ativo{visibility:visible}
+.oculto{opacity:0!important}
+
+/* Temas de fundo */
+[data-tema=creme]{background:var(--creme)} [data-tema=nevoa]{background:var(--nevoa)}
+[data-tema=branco]{background:var(--branco)} [data-tema=foto]{background:var(--preto);color:var(--branco)}
+[data-tema=turquesa]{background:var(--turquesa);color:var(--branco)}
+
+/* Tipografia */
+.t-titulo{font-size:96px;line-height:1;font-weight:400;letter-spacing:var(--aperto-titulo);color:var(--grafite)}
+.t-titulo .linha{display:flow-root;white-space:nowrap}
+.mascara{display:block;overflow:hidden;padding:.12em .08em .24em;margin:-.12em -.08em -.24em}
+.mascara>span{display:block}
+.acento{font-style:normal;font-weight:650;color:var(--coral)}
+.t-texto{font-size:32px;line-height:48px;font-weight:450;letter-spacing:var(--aperto-texto)}
+.t-corpo{font-size:28px;line-height:40px;font-weight:400;letter-spacing:var(--aperto-texto)}
+.t-nota{font-size:24px;line-height:32px;font-weight:400;letter-spacing:var(--aperto-texto)}
+.t-cartao{font-size:40px;line-height:48px;font-weight:650;letter-spacing:var(--aperto-titulo)}
+.t-sobre{font-size:32px;line-height:48px;font-weight:500;letter-spacing:var(--aperto-texto);color:var(--coral)}
+.t-numero{font-size:280px;line-height:.8;font-weight:200;letter-spacing:-.1em;color:var(--coral)}
+.t-numero-cartao{font-size:192px;line-height:.8;font-weight:200;letter-spacing:-.04em}
+.palco strong{font-weight:650}
+
+/* Posição */
+.na-grade{position:absolute;left:var(--margem);right:var(--margem)}
+.topo{top:var(--linha-topo)} .conteudo{top:var(--linha-conteudo);height:624px}
+.grade{display:grid;grid-template-columns:repeat(12,var(--coluna));column-gap:var(--calha);row-gap:var(--calha)}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}.c8{grid-column:span 8}
+.centro{position:absolute;left:var(--margem);right:var(--margem);text-align:center}
+.palco .lado-nota{position:absolute;right:var(--margem);top:236px;width:540px;padding-left:var(--respiro);color:var(--apoio)}
+
+/* Cartões */
+.cartao{border-radius:var(--raio);background:var(--branco);padding:36px var(--respiro) var(--respiro);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.cartao .t-cartao{color:var(--coral)}
+.cartao.coral{background:var(--coral);color:var(--branco)} .cartao.coral .t-cartao{color:inherit}
+.criterio{color:var(--branco);justify-content:flex-start;gap:0;padding-top:64px}
+.criterio .t-cartao{color:inherit;margin-top:92px}
+.criterio .t-nota{margin-top:16px}
+.criterio.verde{background:var(--verde)} .criterio.laranja{background:var(--laranja)} .criterio.coral{background:var(--coral)}
+
+/* Lista com fios */
+.lista>li{border-top:1.5px solid var(--fio);padding:16px 0 14px}
+.lista-titulo{font-size:34px;line-height:48px;font-weight:550;letter-spacing:var(--aperto-texto);margin-bottom:20px}
+
+/* Linha do tempo */
+.trilha{display:grid;grid-template-columns:repeat(7,1fr);column-gap:var(--calha);position:relative}
+.trilha::before{content:"";position:absolute;left:14px;right:calc((100% - 6*24px)/7 - 14px);top:12px;height:3px;background:var(--grafite)}
+.trilha li{position:relative;padding-top:60px}
+.trilha li::before{content:"";position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:var(--grafite)}
+.trilha li.prazo::before{background:var(--coral)}
+.trilha b{display:block;font-size:28px;line-height:40px;font-weight:650;letter-spacing:-.055em;color:var(--grafite)}
+.trilha i{font-style:normal;font-size:28px;line-height:40px;color:var(--grafite)}
+.trilha .t-nota{margin-top:12px}
+.trilha em{display:block;margin-top:20px;font-style:normal;font-weight:650;color:var(--coral);font-size:24px;letter-spacing:-.05em}
+
+/* Painéis de imagem e vídeo */
+.painel{position:absolute;top:var(--sangria);right:var(--sangria);height:960px;border-radius:var(--raio);overflow:hidden;background:var(--nevoa)}
+.painel.g{width:1040px}.painel.m{width:840px}.painel.p{width:640px}
+.painel>:is(img,video),.sangrada>:is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sangrada{position:absolute;inset:0;overflow:hidden}
+.vazio{background:repeating-linear-gradient(135deg,#fff 0 18px,#c9c9c9 18px 19.5px)}
+
+/* Capa */
+.capa-veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.55) 68%,#000 98%)}
+.capa-titulo{position:absolute;left:0;right:0;top:376px;text-align:center;font-size:298px;line-height:1;font-weight:650;letter-spacing:-.055em;color:#fff;white-space:nowrap;clip-path:inset(-.1em 0 .118em)}
+.capa-titulo .letra{display:inline-block;white-space:pre}
+.capa-foto{transform-origin:50% 58.7%}   /* a linha d'água não sai do lugar durante a aproximação */
+.capa-sol{position:absolute;left:16%;top:26%;width:1500px;height:1500px;margin:-750px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,120,.6),rgba(255,160,50,.22) 38%,rgba(255,140,30,0));mix-blend-mode:screen;animation:capa-sol 5s ease-in-out infinite alternate}
+@keyframes capa-sol{from{opacity:.15;transform:scale(.85)}to{opacity:1;transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.capa-sol{animation:none;opacity:.5}}
+.capa-canto{position:absolute;right:0;top:0;width:900px;height:520px;background:radial-gradient(farthest-side at 100% 0,rgba(120,52,8,.75),rgba(120,52,8,0));mix-blend-mode:multiply}
+
+/* Vetores da marca */
+.vetor{display:block}.vetor svg{display:block;width:100%;height:100%;overflow:visible}
+
+/* Transição Quatro Rotas */
+.rotas{position:absolute;inset:0;z-index:50;pointer-events:none;overflow:hidden}
+.rotas>i{position:absolute;will-change:transform}
+.rotas>i:nth-child(1){left:0;top:0;width:55.2%;height:60.2%;background:var(--coral)}
+.rotas>i:nth-child(2){left:55%;top:0;width:45%;height:60.2%;background:var(--laranja)}
+.rotas>i:nth-child(3){left:45%;top:60%;width:55%;height:40%;background:var(--oceano)}
+.rotas>i:nth-child(4){left:0;top:45%;width:45.2%;height:55%;background:var(--turquesa)}
+.rotas>b{position:absolute;left:50%;top:50%;width:351px;height:423px;margin:-211px 0 0 -175px;padding:70px;background:var(--coral);opacity:0}
+.junto{white-space:nowrap}
+
+/* Digitação */
+.digitado{position:absolute;inset:0}
+.digitado .linha{display:block;white-space:nowrap}
+.cursor{position:absolute;left:0;top:0;background:var(--coral);opacity:0}
+
+/* Contador: a fita de algarismos rola atrás de uma janela de bordas suaves */
+.rolo{display:inline-block;height:.8em;vertical-align:top;position:relative}
+.rolo{overflow:visible;clip-path:inset(-.06em -.15em)}
+.rolo>span{display:block}
+.rolo b{display:block;font-weight:inherit;height:1.1em;line-height:.8;white-space:pre}
+
+/* 03 · o 3 e o 12 ficam nas margens; o 7 e o 30 formam um bloco (481px entre si) centralizado no vão */
+.slide .numeros{display:grid;grid-template-columns:421px 481px 541px auto}
+
+/* Espaço reservado para imagem */
+.painel.vazio{box-shadow:inset 0 0 0 1.5px #8a8a8a}
+.vazio-rotulo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:24px 40px;background:#fff;text-align:center;white-space:nowrap}
+
+/* 05 · Benefícios: quatro cartões e um de altura dupla */
+.beneficios{display:grid;grid-template:1fr 1fr/repeat(3,541px);gap:var(--calha)}
+.beneficios .cartao{padding-top:34px;padding-bottom:34px}
+.beneficios .coral{grid-area:1/3/3/4}
+.beneficios li+li{margin-top:14px}
+.ods{display:flex;gap:16px}
+.ods img{display:block;width:140px;height:140px}
+
+/* 06 · Foto em faixa, na largura toda */
+.slide .faixa{position:absolute;left:0;right:0;top:0;height:680px;overflow:hidden}
+.slide .faixa.vazio{box-shadow:inset 0 -1.5px 0 #8a8a8a}
+.slide .faixa>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+/* 07 · Critérios: conteúdo distribuído na altura do cartão */
+.criterio.c4 .t-cartao{margin-top:116px}
+.criterio.c4 .t-nota+.t-nota{margin-top:32px}
+.criterio.c4 .t-numero-cartao{margin-left:-14px}
+.criterio .t-nota{font-weight:500}
+
+/* 08 · Selo à direita: a base termina na margem e o fundo se dissolve no tema */
+.selo-foto{position:absolute;left:482px;top:0;width:1920px;height:1080px;-webkit-mask:linear-gradient(90deg,transparent 0,rgba(0,0,0,.08) 160px,rgba(0,0,0,.35) 340px,rgba(0,0,0,.8) 520px,#000 640px);mask:linear-gradient(90deg,transparent 0,rgba(0,0,0,.08) 160px,rgba(0,0,0,.35) 340px,rgba(0,0,0,.8) 520px,#000 640px)}
+.selo-foto img{display:block;width:100%;height:100%;transform-origin:68% 93%;filter:brightness(1.06)}
+.selo-doze{position:absolute;left:108px;top:149px;font-size:320px;font-weight:400;letter-spacing:-.06em}
+
+
+/* 09 · Duas listas lado a lado */
+.coluna{position:absolute;top:588px}
+.coluna .lista-titulo{margin:0 0 35px}
+.coluna .lista>li{padding:15px 0 13px;white-space:nowrap}
+
+/* Transição em vídeo */
+.filme{position:absolute;inset:0;z-index:40;width:100%;height:100%;object-fit:cover;visibility:hidden;pointer-events:none}
+.filme.em-cartaz{visibility:visible}
+
+/* 10 · Trilha de sete passos: 234px entre eles, para o nome mais longo terminar na margem direita */
+.slide .sete{position:absolute;left:var(--margem);top:542px;grid-template-columns:repeat(6,234px) auto;column-gap:0}
+.sete::before{right:auto;width:1404px;transform-origin:0 50%}
+.sete li{padding-top:68px;white-space:nowrap}
+.sete :is(b,i){font-size:32px;line-height:46px}
+.sete i{font-weight:500;letter-spacing:var(--aperto-texto);display:block}
+
+/* 11 · A foto em tela cheia se recolhe para o painel; o enquadramento final é o do esboço */
+.recolhe{position:absolute;inset:0;background:var(--branco)}
+.recolhe .moldura{position:absolute;inset:0;clip-path:inset(60px 60px 60px 820px round 32px)}
+.recolhe img{position:absolute;left:300px;top:-78px;width:1980px;height:1114px;transform-origin:0 0;display:block}
