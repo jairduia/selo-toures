@@ -21,7 +21,9 @@
   const ev = n => css.getPropertyValue(n).trim();
   const T = { curto: ms('--t-curto'), medio: ms('--t-medio'), longo: ms('--t-longo'), rota: ms('--t-rota'), cascata: ms('--cascata') };
   const E = { chegar: ev('--chegar'), partir: ev('--partir'), viajar: ev('--viajar') };
-  const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+  // Efeitos sempre ligados (o Windows sem animações pedia modo reduzido). Para o modo calmo, abra com ?calmo no endereço.
+  const calmo = { matches: new URLSearchParams(location.search).has('calmo') };
+  if (calmo.matches) document.documentElement.classList.add('calmo');
   const vivas = new Set();
 
   function mover(el, quadros, op) {
