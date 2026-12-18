@@ -77,7 +77,7 @@ body.apresentacao{position:fixed;inset:0;margin:0;background:#000;overflow:hidde
 .capa-foto{transform-origin:50% 58.7%}   /* a linha d'água não sai do lugar durante a aproximação */
 .capa-sol{position:absolute;left:16%;top:26%;width:1500px;height:1500px;margin:-750px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,120,.6),rgba(255,160,50,.22) 38%,rgba(255,140,30,0));mix-blend-mode:screen;animation:capa-sol 5s ease-in-out infinite alternate}
 @keyframes capa-sol{from{opacity:.15;transform:scale(.85)}to{opacity:1;transform:scale(1.08)}}
-@media(prefers-reduced-motion:reduce){.capa-sol{animation:none;opacity:.5}}
+.calmo .capa-sol{animation:none;opacity:.5}
 .capa-canto{position:absolute;right:0;top:0;width:900px;height:520px;background:radial-gradient(farthest-side at 100% 0,rgba(120,52,8,.75),rgba(120,52,8,0));mix-blend-mode:multiply}
 
 /* Vetores da marca */
